@@ -152,7 +152,7 @@ either side (I3, I4) is less likely than not.
 
 ## Deviations
 
-None to the plan. One dated note follows.
+None to the plan. Two dated notes follow.
 
 ### Note added 2026-11-19 (later the same day), before any data were seen: prior work we missed
 
@@ -190,3 +190,60 @@ the results (again, this changes no reading rule). If inequality works only thro
 should shrink once Y x Ez is in the model. If the inequality interaction survives that control, it
 points to LMNW's demand-side channel, or to regulation the elasticity does not capture. Both
 readings will be stated with the results.
+
+### Note added 2026-11-25, still before any data were seen: the full Liu-Lou-Xiang paper
+
+sc-ineq-v1 still has not run (the shared compute queue starts research-priority fields first), so
+nobody working on this project has seen any of its data. We have now read the full current
+version of Liu, Lou and Xiang (dated **31 August 2026**, 95 pages with appendix; the PDF on Chao
+Liu's website). This note again changes **no** data rule, model, prediction, probability or
+reading rule. It records, before our results exist, the exact published numbers part 6's
+results will be set beside, and one point about how far each design can separate the two
+channels.
+
+**Their design.** A decennial county panel (1990, 2000, 2010 = ACS 2008-12, 2017 = ACS 2015-19),
+county and state-by-year fixed effects, weighted by households, controlling for log mean income,
+log population, unemployment, minority share and post-secondary education. The Gini is
+instrumented with a predicted Gini from 1980 occupation-by-income shares and leave-one-state-out
+national incomes. Their model holds total county income fixed (a mean-preserving spread) and
+uses housing demand proportional to income, so by construction inequality cannot shift aggregate
+housing demand in it; the channel it formalises is regulation.
+
+**Their numbers that part 6 will be compared with** (coefficients per unit of Gini or share;
+standard errors in brackets):
+
+| their table | outcome | estimate |
+|---|---|---|
+| 2, col 2 | log FHFA HPI, IV, all counties | 7.215 [2.135], KP F 35.6 (one sd of Gini, 0.036, is 0.26 log points) |
+| 2, col 3 | same, inelastic counties (Lutz-Sand land unavailability > 21) | 11.136 [4.025], F 20.4 |
+| 2, col 4 | same, elastic counties | 3.688 [2.784], F 9.9 |
+| 2, col 5 | same, OLS | -0.593 [0.211] |
+| 6, col 2 | log housing units, IV | -3.910 [0.893] (OLS +0.244 [0.044]) |
+| 7, col 2 | log permits over the next ten years, IV | -16.150 [6.827] |
+| C5, cols 2-4 | log HPI on top-20% income share, IV: all / inelastic / elastic | 9.998 [3.478] / 12.022 [5.155] / 6.817 [5.004] (F 24.5 / 14.4 / 6.6) |
+| 8 | WRLURI 2006 / 2018 on Gini, IV, cross-section | 13.497 [5.523] / 10.045 [4.012] |
+
+Two remarks, our own arithmetic on their published numbers, written down now so they cannot be
+tuned to our results:
+
+1. **Their elastic/inelastic contrast is not itself tested in the paper.** The two Gini
+   estimates (11.136 and 3.688) come from disjoint county samples; treating them as independent,
+   the difference is 7.45 with standard error about 4.89 (z about 1.5, two-sided p about 0.13),
+   and the elastic-sample instrument has F 9.9. So "stronger where supply is inelastic" is a
+   point-estimate pattern, not a significant difference. Part 6's Y x Ez term is a direct test of
+   the analogous interaction, and its result will be reported next to this number.
+2. **Their sign pattern alone does not rule out a demand channel of LMNW's kind.** Liu, Lou and
+   Xiang argue that higher prices together with *fewer* homes cannot come from demand alone. In
+   LMNW's two-margin model with migration (their appendix A.3), rich-income growth can raise
+   prices while units and population fall, from demand alone. So the joint sign (prices up,
+   units down) is predicted by both channels. What separates them in part 6 is fixed above:
+   whether Y x S survives Y x Ez (R3), and whether income growth *at the top* (top_c) moves
+   prices and units differently from income growth below it (R4), which their mean-preserving
+   design does not measure. Their regulation evidence (Table 8, WRLURI) is a separate,
+   cross-sectional link that part 6 does not test.
+
+Differences in design that any comparison must state: they use counties, Gini or top-20% shares
+from household income surveys, decennial levels with fixed effects, an instrument, and household
+weights; part 6 uses metros, the IRS AGI share above $200,000, 2011-2019 log changes, OLS, and no
+weights (weighted results reported but not graded). Agreement in sign would be informative;
+agreement in size is not expected.
