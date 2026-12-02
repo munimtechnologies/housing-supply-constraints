@@ -173,6 +173,10 @@ python lmw.py --data-dir data --out-dir out
 python ineq.py --data-dir data --out-dir out
 ```
 
+To run every part exactly as it was pre-registered (each at the commit it was published with,
+tests first), use [tools/inspiron/run-hsc.sh](tools/inspiron/run-hsc.sh) on any Linux machine with
+`python3` and `curl`.
+
 ## Status
 
 - **2026-11-17:** the pre-registrations and code for parts 1-5 were published. Each run is
@@ -189,6 +193,10 @@ python ineq.py --data-dir data --out-dir out
   note was added to PREREGISTRATION-INEQ.md after reading the full 31 August 2026 version of Liu,
   Lou and Xiang. It records their published estimates that part 6 will be set beside. Still
   before any data were seen, it changes no prediction.
+- **2026-12-02:** still no part had run, after 13-15 days in the queue. The jobs now run on MV2's
+  own Linux machine instead, exactly as filed. [ADDENDUM-EXEC-1.md](ADDENDUM-EXEC-1.md), written
+  before any output, records what changes (host, Python build, paths, time limits) and the rules
+  for grading, fixes and publication. No prediction changes.
 - Results from all parts will be added under `results/`, unedited, whichever way they come out.
 
 ## Credits and licence
